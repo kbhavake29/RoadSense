@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: roadsense
+      POSTGRES_USER: roadsense
+      POSTGRES_PASSWORD: roadsense123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - roadsense-network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - roadsense-network
+
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://roadsense:roadsense123@postgres:5432/roadsense
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - roadsense-network
+
+  # ML Service
+  ml-service:
+    build:
+      context: ./ml_services
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8000"
+    environment:
+      - MODEL_PATH=/app/models/road_condition_model.pkl
+    volumes:
+      - ./ml_services/models:/app/models
+    networks:
+      - roadsense-network
+
+volumes:
+  postgres_data:
+
+networks:
+  roadsense-network:
+    driver: bridge
