@@ -15,7 +15,7 @@ class SensorDataBase(BaseModel):
     longitude: Optional[float] = None
     altitude: Optional[float] = None
     speed: Optional[float] = None
-    metadata: Optional[Dict[str, Any]] = None
+    extra_metadata: Optional[Dict[str, Any]] = None
 
 class SensorDataCreate(SensorDataBase):
     pass
@@ -41,7 +41,7 @@ class RoadConditionBase(BaseModel):
     latitude: Optional[float] = None
     longitude: Optional[float] = None
     description: Optional[str] = None
-    metadata: Optional[Dict[str, Any]] = None
+    extra_metadata: Optional[Dict[str, Any]] = None
 
 class RoadConditionCreate(RoadConditionBase):
     sensor_data_id: Optional[int] = None

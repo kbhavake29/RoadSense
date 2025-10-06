@@ -27,7 +27,7 @@ def create_road_condition(
         latitude=road_condition.latitude,
         longitude=road_condition.longitude,
         description=road_condition.description,
-        metadata=road_condition.metadata
+        extra_metadata=road_condition.extra_metadata
     )
     db.add(db_road_condition)
     db.commit()

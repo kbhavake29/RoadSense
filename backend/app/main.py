@@ -27,7 +27,11 @@ app = FastAPI(
 # Add CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.ALLOWED_HOSTS,
+    allow_origins=[
+        "https://roadsense-ai-demo.vercel.app",
+        "https://*.vercel.app",  # For preview deployments
+        "http://localhost:5173",  # Local dev
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

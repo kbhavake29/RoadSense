@@ -35,7 +35,7 @@ def upload_sensor_data(
             longitude=sensor_data.longitude,
             altitude=sensor_data.altitude,
             speed=sensor_data.speed,
-            metadata=sensor_data.metadata
+            extra_metadata=sensor_data.extra_metadata
         )
         db.add(db_sensor_data)
         uploaded_data.append(db_sensor_data)
